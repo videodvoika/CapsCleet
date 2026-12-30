@@ -242,16 +242,9 @@ struct BrandMark: View {
 }
 struct Panel: View {
     @StateObject private var model=BeatSession()
-    @StateObject private var typing=TypingSession()
+    @StateObject private var updates=UpdateChecker()
     @AppStorage("CapsCleet.darkTheme") private var darkTheme=false
     @AppStorage("CapsCleet.language") private var language="en"
-    @AppStorage("CapsCleet.typingMax") private var typingMax=80
-    @State private var idleBreathing=false
-    @State private var typingActive=false
-    private func syncLightModes(){
-        typing.setMaximum(typingMax);typing.setModes(typing:typingActive,breathing:idleBreathing)
-        if !typing.running {typingActive=false;idleBreathing=false}
-    }
     private func tr(_ en:String,_ ru:String)->String {language == "ru" ? ru : en}
     @State private var capsOn=NSEvent.modifierFlags.contains(.capsLock)
     private let capsPoll=Timer.publish(every:0.2,on:.main,in:.common).autoconnect()
@@ -259,6 +252,10 @@ struct Panel: View {
         guard language=="ru" else{return error}
         switch error {
         case "Keyboard backlight unavailable.":return "Подсветка клавиатуры недоступна."
+        case "Keyboard effects paused by macOS.":return "Эффекты подсветки на паузе."
+        case "Paused until keyboard or mouse activity.":return "Пауза до активности."
+        case "Keyboard idle timeout unsupported.":return "Таймер подсветки не поддерживается."
+        case "Close other CapsCleet versions.":return "Закройте другие версии CapsCleet."
         case "Restore brightness in Control Centre.":return "Восстанови яркость в Пункте управления."
         case "LED unavailable":return "Индикатор недоступен."
         case "System audio unavailable. Check the system audio permission.":return "Нет доступа к системному звуку. Проверь разрешение."
@@ -325,54 +322,33 @@ struct Panel: View {
                     .disabled(model.cleanupPending)
             }.padding(.horizontal,14).padding(.top,12).padding(.bottom,12)
             Divider().padding(.horizontal,14)
-            HStack {
-                VStack(alignment:.leading,spacing:3) {
-                    Text(tr("Typing glow","Подсветка от печати")).font(.system(size:12,weight:.medium)).foregroundStyle(ink)
-                    Text(tr("Reacts to typing speed","Реакция на темп печати"))
-                        .font(.system(size:10)).foregroundStyle(ink.opacity(0.76)).monospacedDigit()
-                }
+            HStack(spacing:8) {
+                Text("0.5.18 beta").font(.system(size:10)).foregroundStyle(ink.opacity(0.7))
                 Spacer()
-                Toggle(tr("Typing glow","Подсветка от печати"),isOn:Binding(get:{typingActive},set:{typingActive=$0;syncLightModes()}))
-                    .toggleStyle(.switch).labelsHidden().tint(Color(red:0.11,green:0.75,blue:0.27))
-                    .help(tr("Uses only the number of keystrokes, never their contents.","Только число нажатий. Текст не читается и не записывается."))
-            }.padding(.horizontal,14).padding(.vertical,12)
-            VStack(alignment:.leading,spacing:4) {
-                HStack {
-                    Text(tr("Max brightness","Макс. яркость")).font(.system(size:10,weight:.medium)).foregroundStyle(ink.opacity(0.8))
-                    Spacer()
-                    Text("\(typingMax)%").font(.system(size:10,weight:.semibold)).monospacedDigit().foregroundStyle(ink)
+                switch updates.state {
+                case .available(let version):
+                    Button(tr("Update "+version.text,"Обновить "+version.text)){updates.openUpdate()}
+                        .font(.system(size:10,weight:.semibold)).buttonStyle(.plain)
+                        .foregroundStyle(Color(red:0.11,green:0.68,blue:0.27))
+                        .help(tr("Open the official release for manual installation.","Открыть официальный релиз для установки."))
+                case .checking:
+                    Text(tr("Checking…","Проверка…")).font(.system(size:10)).foregroundStyle(ink.opacity(0.7))
+                case .current, .idle:
+                    Button { updates.check(manual:true) } label: {
+                        HStack(spacing:4) {
+                            Image(systemName:updates.showManualResult ? "checkmark.circle" : "arrow.clockwise")
+                                .font(.system(size:10,weight:.medium))
+                            Text(updates.showManualResult ? tr("No updates","Обновлений нет") : tr("Check for updates","Проверить обновления"))
+                                .font(.system(size:10,weight:.medium))
+                        }.foregroundStyle(ink.opacity(0.82))
+                    }.buttonStyle(.plain)
+                    .accessibilityLabel(tr("Check for updates","Проверить обновления"))
+                    .help(tr("Check for a new release on GitHub","Проверить новый релиз на GitHub"))
+                case .unavailable:
+                    Button(tr("Retry check","Повторить проверку")){updates.check(manual:true)}
+                        .font(.system(size:10)).buttonStyle(.plain).foregroundStyle(ink.opacity(0.75))
                 }
-                Slider(value:Binding(get:{Double(typingMax)},set:{
-                    let v=Int($0.rounded());typingMax=v;typing.setMaximum(v)
-                }),in:10...80,step:5)
-                    .tint(Color(red:0.11,green:0.75,blue:0.27))
-                    .controlSize(.small)
-                    .accessibilityLabel(tr("Maximum keyboard brightness","Максимальная яркость клавиатуры"))
-                    .accessibilityValue("\(typingMax)%")
-            }.padding(.horizontal,14).padding(.bottom,12)
-            HStack {
-                Text(tr("Backlight breathing","Дыхание подсветки")).font(.system(size:10,weight:.medium)).foregroundStyle(ink.opacity(0.85))
-                Spacer()
-                if idleBreathing && typing.isBreathing {
-                    HStack(spacing:4) {
-                        Circle().fill(Color(red:0.11,green:0.75,blue:0.27))
-                            .opacity(0.20 + 0.80 * min(1, Double(typing.percent) / Double(max(10, typingMax))))
-                            .frame(width:6,height:6)
-                            .accessibilityHidden(true)
-                        Text("\(typing.percent)%")
-                            .font(.system(size:10,weight:.semibold))
-                            .monospacedDigit().foregroundStyle(ink.opacity(0.84))
-                    }.accessibilityElement(children:.ignore)
-                        .accessibilityLabel(tr("Current backlight brightness: \(typing.percent)%","Текущая яркость: \(typing.percent)%"))
-                }
-                Toggle(tr("Backlight breathing","Дыхание подсветки"),isOn:Binding(get:{idleBreathing},set:{idleBreathing=$0;syncLightModes()}))
-                    .toggleStyle(.switch).labelsHidden().controlSize(.mini).tint(Color(red:0.11,green:0.75,blue:0.27))
-                    .help(tr("A slow, gentle 10-second glow when you pause typing.","Мягкое дыхание с периодом 10 секунд в паузах печати."))
-            }.padding(.horizontal,14).padding(.bottom,12)
-            if let error=typing.error {
-                Text(translatedError(error)).font(.caption).foregroundStyle(ink.opacity(0.8))
-                    .fixedSize(horizontal:false,vertical:true).padding(.horizontal,14).padding(.bottom,10)
-            }
+            }.padding(.horizontal,14).padding(.vertical,10)
             if model.waitingForAudio && model.error==nil {
                 Text(tr("Waiting for system audio…","Ожидание системного звука…")).font(.caption).foregroundStyle(ink.opacity(0.68))
                     .padding(.horizontal,14).padding(.bottom,10)
@@ -388,20 +364,17 @@ struct Panel: View {
             }
         }.padding(.bottom,-32).frame(width:244).background(background).ignoresSafeArea(.container,edges:.top)
          .preferredColorScheme(darkTheme ? .dark : .light)
-         .onAppear{capsOn=NSEvent.modifierFlags.contains(.capsLock);typing.setMaximum(typingMax);model.autoStart()}.onDisappear{model.stop();typing.stop()}
+         .onAppear{capsOn=NSEvent.modifierFlags.contains(.capsLock);model.autoStart();updates.start()}.onDisappear{model.stop();updates.stop()}
          .onReceive(capsPoll){_ in
             let actual=NSEvent.modifierFlags.contains(.capsLock)
             if capsOn != actual {capsOn=actual}
          }
-         .onReceive(NotificationCenter.default.publisher(for:NSApplication.willTerminateNotification)){_ in model.stop();typing.stop()}
-         .onChange(of:typing.running){_,running in if !running {typingActive=false;idleBreathing=false}}
-         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for:NSWorkspace.willSleepNotification)){_ in typing.stop()}
-         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for:NSWorkspace.sessionDidResignActiveNotification)){_ in typing.stop()}
+         .onReceive(NotificationCenter.default.publisher(for:NSApplication.willTerminateNotification)){_ in model.stop();updates.stop()}
     }
 }
 @main struct CapsDisco:App {
     init(){signal(SIGPIPE,SIG_IGN);if CommandLine.arguments.contains("--audio-worker"){runAudioWorker()};if CommandLine.arguments.contains("--self-test"){
-        TypingEnvelope.selfTest()
+        UpdateEligibility.selfTest()
         for elapsed in [0.0, 19.999, 20.0, 899.999, 900.0, 900.001, 3600.0, 86400.0] {
             precondition(BeatSession.stopReason(waitingForAudio:false,elapsed:elapsed,ledRunning:true,audioRunning:true)==nil)
         }

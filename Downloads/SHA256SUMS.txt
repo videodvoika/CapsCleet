@@ -1,1 +1,1 @@
-42323bf1a533ef52894f0006e9dcfdf94291f249af5a1814c3676388ffb45e7f  CapsCleet-0.5.17-beta-macos-arm64.dmg
+f6eb60fef7d4cd1f48a809d755d7a5ba85e3559be23d61da16be92aea00bcf7a  CapsCleet-0.5.18-beta-macos-arm64.dmg

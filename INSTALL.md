@@ -1,43 +1,45 @@
 # Installation / Установка
 
-[**CapsCleet 0.5.17 beta · Download DMG / Скачать DMG ↓**](Downloads/CapsCleet-0.5.17-beta-macos-arm64.dmg?raw=true)
+[**CapsCleet 0.5.18 beta · Download DMG / Скачать DMG ↓**](Downloads/CapsCleet-0.5.18-beta-macos-arm64.dmg?raw=true)
 
 ## English
 
 **macOS 26+ · Apple silicon**
 
-1. [**Download DMG ↓**](Downloads/CapsCleet-0.5.17-beta-macos-arm64.dmg?raw=true).
-2. Open the downloaded file and drag CapsCleet to Applications. To update, quit CapsCleet first and choose Replace.
-3. Open CapsCleet and choose one or more modes. For Beat mode, allow system audio recording when prompted and play music.
+1. Download the DMG. Open it and drag CapsCleet to Applications.
+2. If updating, quit CapsCleet first and choose Replace.
+3. Open CapsCleet, allow system audio access when prompted, and play music.
 
-> **First launch:** if macOS shows a warning, click **Done** to dismiss the warning. Continue only if you trust the downloaded app. Go to **System Settings → Privacy & Security**, find CapsCleet and select **Open Anyway**. [Apple's guide](https://support.apple.com/en-us/102445). Apple has not verified this build yet.
+If macOS cannot verify the app, continue only if you trust the file. See [Apple's guide](https://support.apple.com/en-us/102445).
+
+The app checks GitHub for updates. After two hours from release publication, the Update button opens the official release for manual installation.
 
 ## Русский
 
 **macOS 26+ · Apple silicon**
 
-1. [**Скачай DMG ↓**](Downloads/CapsCleet-0.5.17-beta-macos-arm64.dmg?raw=true).
-2. Открой скачанный файл и перетащи CapsCleet в папку «Программы». Для обновления сначала закрой CapsCleet и выбери «Заменить».
-3. Запусти CapsCleet и выбери нужные режимы. Для светомузыки разреши доступ к системному звуку при запросе macOS и включи музыку.
+1. Скачай DMG, открой его и перетащи CapsCleet в «Программы».
+2. При обновлении сначала закрой CapsCleet и выбери «Заменить».
+3. Запусти приложение, разреши доступ к системному звуку при запросе macOS и включи музыку.
 
-> **Первый запуск:** если macOS не даёт открыть приложение, нажми **«Готово»** в окне предупреждения. Продолжай, только если скачал приложение с этой страницы и доверяешь разработчику. В разделе **Системные настройки → Конфиденциальность и безопасность** найди CapsCleet и нажми **«Всё равно открыть»**. [Инструкция Apple](https://support.apple.com/ru-ru/102445). Apple пока не проверяла эту сборку.
+Если macOS не может проверить приложение, продолжай, только если доверяешь файлу. [Инструкция Apple](https://support.apple.com/ru-ru/102445).
 
-## Terminal installation
+Приложение проверяет обновления на GitHub. Спустя два часа после публикации релиза кнопка «Обновить» открывает официальный релиз для установки.
 
-Optional: install directly into Applications. Existing installations are preserved; use the DMG to update. / Установка в «Программы» через терминал. Для обновления используй DMG.
+## Terminal installation / Установка через терминал
 
 ```sh
-installer=$(mktemp -t capscleet-install) && \
-curl -fsSL "https://raw.githubusercontent.com/videodvoika/CapsCleet/8690e016cbcf47d5b42da0c07d830bc85f4d449b/install.sh" -o "$installer" && \
+installer=$(mktemp -t capscleet-install) &&
+curl -fsSL "https://raw.githubusercontent.com/videodvoika/CapsCleet/refs/tags/v0.5.18-beta/install.sh" -o "$installer" &&
 /bin/bash "$installer"
 ```
 
-[View installer / Код установщика](https://github.com/videodvoika/CapsCleet/blob/8690e016cbcf47d5b42da0c07d830bc85f4d449b/install.sh). Open CapsCleet from Applications. / Запусти CapsCleet из «Программ».
+[View installer / Код установщика](https://github.com/videodvoika/CapsCleet/blob/v0.5.18-beta/install.sh). Existing installations are preserved; use the DMG to update. / Для обновления установленной версии используй DMG.
 
-## Beta & privacy / Бета и безопасность
+## ❗ Version 0.5.17 / Версия 0.5.17
 
-Tested on MacBook Air M3, macOS 26.6.2. Audio and aggregate typing activity are processed locally. No microphone, audio recording, typed text capture or network uploads. The app uses internal macOS interfaces for the LED and keyboard backlight; behavior on other Macs, sleep/wake and forced termination is not fully verified. Stopping the keyboard effects normally restores the original brightness. If it does not, adjust Keyboard Brightness in Control Centre.
+Do not use 0.5.17: the typing and breathing effects may prevent the keyboard backlight from waking after inactivity. Quit CapsCleet, close and reopen the lid, and restart if necessary.
 
-Проверено на MacBook Air M3 с macOS 26.6.2. Звук и общее число нажатий обрабатываются локально; приложение не читает набираемый текст, не записывает звук и не отправляет данные. Для индикатора и подсветки используются внутренние интерфейсы macOS. Другие модели Mac, сон и аварийное завершение пока проверены не полностью. При обычном выключении режимов исходная яркость восстанавливается. При необходимости её можно вернуть вручную в Пункте управления.
+Не используй 0.5.17: эффекты подсветки от печати и дыхания могут заблокировать её после простоя. Закрой CapsCleet, закрой и открой крышку MacBook; при необходимости перезагрузись.
 
-[Developer documentation / Документация для разработчиков](BUILD.md)
+[Security / Безопасность](SECURITY.md) · [Developer documentation / Для разработчиков](BUILD.md)

@@ -1,9 +1,15 @@
 # Changelog
 
-## 0.5.17-beta
+## 0.5.18-beta
+
+- Removed full keyboard backlight effects after reproducing an issue with macOS idle/wake; preserved music-reactive Caps Lock.
+- Added GitHub release checks with a two-hour delay and manual update link.
+- Удалены эффекты общей подсветки из-за сбоя восстановления после простоя. Светомузыка Caps Lock сохранена; добавлена проверка обновлений.
+
+## 0.5.17-beta — ❗ Do not download / Не скачивать
 
 - Added typing-reactive keyboard backlight and independent 10-second idle breathing.
-- Shared maximum brightness (10–80%) and live breathing indicator; English and Russian UI with theme switching.
+- Adjustable maximum brightness (10–80%); English and Russian UI with theme switching.
 - Modes can work together; no typed text is captured. Updated screenshots, DMG and installer.
 - Добавлены подсветка от печати, независимое дыхание, предел яркости и переключение EN/RU. Обновлены скриншоты, DMG и установщик.
 
