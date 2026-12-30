@@ -6,7 +6,7 @@
 <details name="language" open>
 <summary><strong>English</strong></summary>
 
-Your MacBook has a little light that deserves more attention. CapsCleet makes its Caps Lock LED dance to the bass. No microphone. No caps chaos. Just a little touch of light.
+Your MacBook has a little light that deserves more attention. CapsCleet makes its Caps Lock LED dance to the bass 🟢
 
 ## One little light, three tricks
 
@@ -63,7 +63,7 @@ Paste the entire block. It installs CapsCleet in Applications without overwritin
 <details name="language">
 <summary><strong>Русский</strong></summary>
 
-У твоего MacBook есть маленький огонёк, которому явно не хватает внимания. CapsCleet заставляет индикатор Caps Lock мигать в такт музыке. Без микрофона и хаоса с регистром.
+У твоего MacBook есть маленький огонёк, которому явно не хватает внимания. CapsCleet заставляет индикатор Caps Lock мигать в такт музыке 🟢
 
 ## Что умеет CapsCleet
 
