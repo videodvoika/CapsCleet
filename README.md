@@ -46,7 +46,7 @@ Open the DMG from Downloads and follow the installation steps above.
 <details name="language">
 <summary><strong>Русский</strong></summary>
 
-У твоего MacBook есть маленький огонёк, которому явно не хватает внимания. CapsCleet заставляет индикатор Caps Lock мигать в такт музыке. Без микрофона и хаоса с регистром.
+У твоего MacBook есть маленький огонёк, которому явно не хватает внимания. CapsCleet заставляет индикатор Caps Lock мигать в такт музыке 🟢
 
 ## Что умеет CapsCleet
 
