@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>CapsCleet</string>
+	<key>CFBundleExecutable</key>
+	<string>CapsDisco</string>
+	<key>CFBundleIconFile</key>
+	<string>CapsCleet.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.videodvoika.capscleet.preview</string>
+	<key>CFBundleName</key>
+	<string>CapsCleet</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.5.15</string>
+	<key>CFBundleVersion</key>
+	<string>22</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>CapsCleet analyzes the bass of your system audio locally, without recording or uploading audio.</string>
+</dict>
+</plist>
