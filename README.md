@@ -1,7 +1,7 @@
 <p align="center"><img src="Assets/readme-banner.png" width="680" alt="CapsCleet — A little touch of light."></p>
 <p align="center"><strong>v0.5.17 BETA · macOS 26+ · Apple silicon</strong></p>
 <p align="center"><a href="Downloads/CapsCleet-0.5.17-beta-macos-arm64.dmg?raw=true"><strong>Download DMG / Скачать ↓</strong></a> · <a href="INSTALL.md">Installation / Установка</a> · <a href="INSTALL.md#terminal-installation">Terminal / Терминал</a></p>
-<p align="center"><img src="Assets/screenshot-dark.png" width="244" alt="Dark theme, Russian / Тёмная тема, русский"> &nbsp; <img src="Assets/screenshot-light.png" width="244" alt="Light theme, English / Светлая тема, английский"></p>
+<p align="center"><img src="Assets/screenshot-light.png" width="244" alt="Light theme, English / Светлая тема, английский"> &nbsp; <img src="Assets/screenshot-dark.png" width="244" alt="Dark theme, Russian / Тёмная тема, русский"></p>
 
 <details name="language" open>
 <summary><strong>English</strong></summary>

@@ -6,7 +6,7 @@
 
 CapsCleet заставляет индикатор Caps Lock мигать в такт музыке 🟢 Теперь к нему присоединилась и подсветка клавиатуры.
 
-<p align="center"><img src="Assets/screenshot-dark.png" width="244" alt="Тёмная тема"> &nbsp; <img src="Assets/screenshot-light.png" width="244" alt="Светлая тема"></p>
+<p align="center"><img src="Assets/screenshot-light.png" width="244" alt="Светлая тема"> &nbsp; <img src="Assets/screenshot-dark.png" width="244" alt="Тёмная тема"></p>
 
 ## Что умеет CapsCleet
 
