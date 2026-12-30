@@ -20,7 +20,7 @@ SHA-256 is a digital fingerprint of a file. Compare the output with the [publish
 Чтобы убедиться, что скачанный файл соответствует оригиналу, сравни результат команды с [указанным SHA-256](Downloads/SHA256SUMS.txt).
 
 ```sh
-shasum -a 256 "$HOME/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg"
+shasum -a 256 "$HOME/Downloads/CapsCleet-0.5.16-beta-macos-arm64.dmg"
 ```
 
 </details>

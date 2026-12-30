@@ -1,6 +1,6 @@
 <p align="center"><img src="Assets/social-preview.png" width="560" alt="CapsCleet — A little touch of light."></p>
-<p align="center"><strong>v0.5.15 БЕТА · macOS 26+ · Apple silicon</strong></p>
-<p align="center"><a href="Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg?raw=true"><strong>Скачать DMG ↓</strong></a> · <a href="#установка">Установка</a> · <a href="INSTALL.md#terminal-installation">Терминал</a> · <a href="README.md">English</a></p>
+<p align="center"><strong>v0.5.16 БЕТА · macOS 26+ · Apple silicon</strong></p>
+<p align="center"><a href="Downloads/CapsCleet-0.5.16-beta-macos-arm64.dmg?raw=true"><strong>Скачать DMG ↓</strong></a> · <a href="#установка">Установка</a> · <a href="INSTALL.md#terminal-installation">Терминал</a> · <a href="README.md">English</a></p>
 
 У твоего MacBook есть маленький огонёк, которому явно не хватает внимания.
 
@@ -18,8 +18,8 @@ CapsCleet заставляет индикатор Caps Lock мигать в та
 
 **macOS 26+ · Apple silicon**
 
-1. [**Скачай DMG ↓**](Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg?raw=true).
-2. Открой скачанный файл и перетащи CapsCleet в папку «Программы».
+1. [**Скачай DMG ↓**](Downloads/CapsCleet-0.5.16-beta-macos-arm64.dmg?raw=true).
+2. Открой скачанный файл и перетащи CapsCleet в папку «Программы». Для обновления сначала закрой CapsCleet и выбери «Заменить».
 3. Запусти CapsCleet и разреши запись системного звука. Включи музыку, а если режим Beat mode выключен, включи его.
 
 > **Первый запуск:** если macOS не даёт открыть приложение, нажми **«Готово»** в окне предупреждения. Продолжай, только если скачал приложение с этой страницы и доверяешь разработчику. В разделе **Системные настройки → Конфиденциальность и безопасность** найди CapsCleet и нажми **«Всё равно открыть»**. [Инструкция Apple](https://support.apple.com/ru-ru/102445). Apple пока не проверяла эту сборку.
@@ -33,11 +33,11 @@ CapsCleet заставляет индикатор Caps Lock мигать в та
 
 ```sh
 installer=$(mktemp -t capscleet-install) && \
-curl -fsSL "https://raw.githubusercontent.com/videodvoika/CapsCleet/49fc2ed22656dcf1a167a7a4fae1dbef9509aa76/install.sh" -o "$installer" && \
+curl -fsSL "https://raw.githubusercontent.com/videodvoika/CapsCleet/6cbcdc5e1f4df4b41d22c85c4ea1625900ef801f/install.sh" -o "$installer" && \
 /bin/bash "$installer"
 ```
 
-Выполни команду: CapsCleet установится в «Программы». Установленная копия не заменяется. [Код установщика](https://github.com/videodvoika/CapsCleet/blob/49fc2ed22656dcf1a167a7a4fae1dbef9509aa76/install.sh).
+Выполни команду: CapsCleet установится в «Программы». Установленная копия не заменяется. [Код установщика](https://github.com/videodvoika/CapsCleet/blob/6cbcdc5e1f4df4b41d22c85c4ea1625900ef801f/install.sh).
 
 </details>
 
