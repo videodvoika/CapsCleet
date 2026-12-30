@@ -150,15 +150,24 @@ final class BeatSession:ObservableObject {
             timer=Timer.scheduledTimer(withTimeInterval:0.04,repeats:true){[weak self] _ in self?.tick()}
         }catch{stop();self.error=error.localizedDescription}
     }
+    // A healthy session continues until it is explicitly stopped.
+    // Only the startup timeout and actual worker failures terminate it.
+    static func stopReason(waitingForAudio: Bool, elapsed: Double, ledRunning: Bool, audioRunning: Bool) -> String? {
+        if waitingForAudio && elapsed>=20 {
+            return "System audio did not start. Check permission and retry. If it persists, restart your Mac."
+        }
+        if !ledRunning { return "LED unavailable" }
+        if !audioRunning { return "System audio unavailable. Check the system audio permission." }
+        return nil
+    }
     private func tick(){
         guard running else{return}
         let now=ProcessInfo.processInfo.systemUptime
-        if waitingForAudio && now-started>=20 {
-            stop();error="System audio did not start. Check permission and retry. If it persists, restart your Mac.";return
+        if let reason = BeatSession.stopReason(waitingForAudio: waitingForAudio, elapsed: now-started,
+                                               ledRunning: helper?.isRunning == true,
+                                               audioRunning: audioWorker?.isRunning == true) {
+            stop(); error=reason; return
         }
-        if now-started>=900 {stop();return}
-        if helper?.isRunning != true {stop();error="LED unavailable";return}
-        if audioWorker?.isRunning != true {stop();error="System audio unavailable. Check the system audio permission.";return}
         var desired=now<pulseUntil
         if desired && lastState != true {if now-lastRise<interval{desired=false}else{lastRise=now}}
         if lastState != desired || now-lastWrite>0.12 {
@@ -314,6 +323,14 @@ struct Panel: View {
 }
 @main struct CapsDisco:App {
     init(){signal(SIGPIPE,SIG_IGN);if CommandLine.arguments.contains("--audio-worker"){runAudioWorker()};if CommandLine.arguments.contains("--self-test"){
+        for elapsed in [0.0, 19.999, 20.0, 899.999, 900.0, 900.001, 3600.0, 86400.0] {
+            precondition(BeatSession.stopReason(waitingForAudio:false,elapsed:elapsed,ledRunning:true,audioRunning:true)==nil)
+        }
+        precondition(BeatSession.stopReason(waitingForAudio:true,elapsed:19.999,ledRunning:true,audioRunning:true)==nil)
+        precondition(BeatSession.stopReason(waitingForAudio:true,elapsed:20,ledRunning:true,audioRunning:true) != nil)
+        precondition(BeatSession.stopReason(waitingForAudio:false,elapsed:3600,ledRunning:false,audioRunning:true)=="LED unavailable")
+        precondition(BeatSession.stopReason(waitingForAudio:false,elapsed:3600,ledRunning:true,audioRunning:false) != nil)
+        print("PASS: healthy session remains active beyond 15 minutes; startup and worker-failure stops preserved")
         let detector=BeatDetector(), rate=48000.0;var beats=0
         let silence=[Float](repeating:0,count:480)
         for _ in 0..<100 {let (level,beat)=silence.withUnsafeBufferPointer{detector.process($0,rate:rate,channels:1,sensitivity:0.6)};precondition(level==0 && !beat)}

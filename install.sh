@@ -1,5 +1,5 @@
 #!/bin/bash
-# CapsCleet 0.5.15 beta installer. No sudo or security-setting changes.
+# CapsCleet 0.5.16 beta installer. No sudo or security-setting changes.
 set -euo pipefail
 umask 077
 
@@ -16,6 +16,7 @@ fi
 app="$dest/CapsCleet.app"
 if [[ -e "$app" || -L "$app" ]]; then
   echo "CapsCleet is already installed: $app"
+  echo "To update an existing installation, quit CapsCleet and replace it using the latest DMG."
   exit 0
 fi
 if [[ ! -d "$dest" || ! -w "$dest" ]]; then
@@ -41,9 +42,9 @@ trap 'exit 143' TERM
 /bin/mkdir "$mount"
 
 /usr/bin/curl -fL --proto '=https' --proto-redir '=https' --max-time 120 \
-  "https://github.com/videodvoika/CapsCleet/raw/refs/tags/v0.5.15-beta/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg" \
+  "https://github.com/videodvoika/CapsCleet/raw/refs/tags/v0.5.16-beta/Downloads/CapsCleet-0.5.16-beta-macos-arm64.dmg" \
   -o "$dmg"
-printf '%s  %s\n' '12a744e7abe8ab70d9a9a79dd624f456a7694d161547ec4f788f13b6876939b4' "$dmg" | /usr/bin/shasum -a 256 -c -
+printf '%s  %s\n' 'a469208ecd5021afb3262b5f85538f6a8285161d67b8e1251f8912790a25c2a9' "$dmg" | /usr/bin/shasum -a 256 -c -
 /usr/bin/hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$dmg" >/dev/null
 mounted=1
 /usr/bin/codesign --verify --deep --strict "$mount/CapsCleet.app"
@@ -51,6 +52,7 @@ mounted=1
 # Check again in case another installation finished during the download.
 if [[ -e "$app" || -L "$app" ]]; then
   echo "CapsCleet is already installed: $app"
+  echo "To update an existing installation, quit CapsCleet and replace it using the latest DMG."
   exit 0
 fi
 /usr/bin/ditto "$mount/CapsCleet.app" "$app"
