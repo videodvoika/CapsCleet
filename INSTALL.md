@@ -36,10 +36,10 @@ curl -fsSL "https://raw.githubusercontent.com/videodvoika/CapsCleet/refs/tags/v0
 
 [View installer / Код установщика](https://github.com/videodvoika/CapsCleet/blob/v0.5.18-beta/install.sh). Existing installations are preserved; use the DMG to update. / Для обновления установленной версии используй DMG.
 
-## ❗ Version 0.5.17 / Версия 0.5.17
+## Version note / Примечание о версии
 
-Do not use 0.5.17: the typing and breathing effects may prevent the keyboard backlight from waking after inactivity. Quit CapsCleet, close and reopen the lid, and restart if necessary.
+Use 0.5.18 instead of 0.5.17: the typing and breathing effects may prevent the keyboard backlight from waking after inactivity. Quit CapsCleet, close and reopen the lid, and restart if necessary.
 
-Не используй 0.5.17: эффекты подсветки от печати и дыхания могут заблокировать её после простоя. Закрой CapsCleet, закрой и открой крышку MacBook; при необходимости перезагрузись.
+Рекомендуем 0.5.18 вместо 0.5.17: эффекты подсветки от печати и дыхания могут заблокировать её после простоя. Закрой CapsCleet, закрой и открой крышку MacBook; при необходимости перезагрузись.
 
 [Security / Безопасность](SECURITY.md) · [Developer documentation / Для разработчиков](BUILD.md)

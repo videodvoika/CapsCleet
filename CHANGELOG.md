@@ -2,11 +2,11 @@
 
 ## 0.5.18-beta
 
-- Removed full keyboard backlight effects after reproducing an issue with macOS idle/wake; preserved music-reactive Caps Lock.
+- Temporarily removed typing glow and backlight breathing due to keyboard light recovery after inactivity. Working on compatibility; music-reactive Caps Lock remains.
 - Added GitHub release checks with a two-hour delay and manual update link.
-- Удалены эффекты общей подсветки из-за сбоя восстановления после простоя. Светомузыка Caps Lock сохранена; добавлена проверка обновлений.
+- Временно убраны усиление от печати и дыхание из-за сбоя восстановления подсветки после простоя. Работаем над совместимостью. Светомузыка Caps Lock сохранена; добавлена проверка обновлений.
 
-## 0.5.17-beta — ❗ Do not download / Не скачивать
+## 0.5.17-beta — superseded by 0.5.18
 
 - Added typing-reactive keyboard backlight and independent 10-second idle breathing.
 - Adjustable maximum brightness (10–80%); English and Russian UI with theme switching.
