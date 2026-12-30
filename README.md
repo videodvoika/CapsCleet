@@ -23,7 +23,7 @@ CapsCleet makes its Caps Lock LED dance to the music. 🟢
 2. Open the DMG and drag CapsCleet to Applications. Quit the old version first and choose Replace when updating.
 3. Open CapsCleet, allow access to system audio when prompted, and play music.
 
-> **First launch:** if macOS cannot verify the app, continue only if you trust your download. [Apple's guide](https://support.apple.com/en-us/102445).
+> **First launch:** if macOS displays a message that Apple could not verify CapsCleet, for the DMG downloaded from this repository, go to **System Settings → Privacy & Security → Open Anyway**, then confirm. [Apple’s guide](https://support.apple.com/en-us/102445).
 
 **Beta:** tested on MacBook Air M3 (macOS 26.6.2). This release controls only the Caps Lock LED.
 
@@ -69,7 +69,7 @@ CapsCleet заставляет индикатор Caps Lock мигать в та
 2. Открой DMG и перетащи CapsCleet в «Программы». При обновлении закрой старую версию и выбери «Заменить».
 3. Запусти CapsCleet, разреши доступ к системному звуку при запросе macOS и включи музыку.
 
-> **Первый запуск:** если macOS не может проверить приложение, продолжай, только если доверяешь скачанному файлу. [Инструкция Apple](https://support.apple.com/ru-ru/102445).
+> **Первый запуск:** если macOS сообщит, что Apple не смогла проверить CapsCleet, для DMG, скачанного из этого репозитория, открой **Системные настройки → Конфиденциальность и безопасность → Всё равно открыть** и подтверди запуск. [Инструкция Apple](https://support.apple.com/ru-ru/102445).
 
 **Бета:** проверено на MacBook Air M3 (macOS 26.6.2). В этой версии только светомузыка Caps Lock.
 

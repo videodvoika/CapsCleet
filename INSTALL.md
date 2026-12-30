@@ -10,7 +10,7 @@
 2. If updating, quit CapsCleet first and choose Replace.
 3. Open CapsCleet, allow system audio access when prompted, and play music.
 
-If macOS cannot verify the app, continue only if you trust the file. See [Apple's guide](https://support.apple.com/en-us/102445).
+**First launch:** if macOS displays a message that Apple could not verify CapsCleet, for the DMG downloaded from this repository, go to **System Settings → Privacy & Security → Open Anyway**, then confirm. [Apple’s guide](https://support.apple.com/en-us/102445).
 
 The app checks for updates. The Update button opens the download page.
 
@@ -22,7 +22,7 @@ The app checks for updates. The Update button opens the download page.
 2. При обновлении сначала закрой CapsCleet и выбери «Заменить».
 3. Запусти приложение, разреши доступ к системному звуку при запросе macOS и включи музыку.
 
-Если macOS не может проверить приложение, продолжай, только если доверяешь файлу. [Инструкция Apple](https://support.apple.com/ru-ru/102445).
+**Первый запуск:** если macOS сообщит, что Apple не смогла проверить CapsCleet, для DMG, скачанного из этого репозитория, открой **Системные настройки → Конфиденциальность и безопасность → Всё равно открыть** и подтверди запуск. [Инструкция Apple](https://support.apple.com/ru-ru/102445).
 
 Приложение проверяет наличие новых версий. Кнопка «Обновить» открывает страницу скачивания.
 
