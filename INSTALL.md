@@ -27,27 +27,12 @@
 Optional: install directly into Applications. / Установка напрямую в «Программы» через терминал.
 
 ```sh
-(
-  set -e
-  app="/Applications/CapsCleet.app"
-  if [ -e "$app" ]; then
-    echo "CapsCleet is already installed."
-    exit 0
-  fi
-  tmp=$(mktemp -d)
-  trap 'hdiutil detach "$tmp/mount" >/dev/null 2>&1 || true; rm -f "$tmp/CapsCleet.dmg"; rmdir "$tmp/mount" "$tmp" 2>/dev/null || true' EXIT
-  mkdir "$tmp/mount"
-  curl -fL "https://github.com/videodvoika/CapsCleet/raw/refs/tags/v0.5.15-beta/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg" -o "$tmp/CapsCleet.dmg"
-  printf '%s  %s\n' '12a744e7abe8ab70d9a9a79dd624f456a7694d161547ec4f788f13b6876939b4' "$tmp/CapsCleet.dmg" | shasum -a 256 -c -
-  hdiutil attach -nobrowse -readonly -mountpoint "$tmp/mount" "$tmp/CapsCleet.dmg" >/dev/null
-  codesign --verify --deep --strict "$tmp/mount/CapsCleet.app"
-  ditto "$tmp/mount/CapsCleet.app" "$app"
-  codesign --verify --deep --strict "$app"
-  echo "Installed: $app"
-)
+installer=$(mktemp -t capscleet-install) && \
+curl -fsSL "https://raw.githubusercontent.com/videodvoika/CapsCleet/49fc2ed22656dcf1a167a7a4fae1dbef9509aa76/install.sh" -o "$installer" && \
+/bin/bash "$installer"
 ```
 
-Open CapsCleet from Applications and follow the first-launch instructions above. / Запусти CapsCleet из «Программ» и следуй инструкции первого запуска выше.
+[View installer / Код установщика](https://github.com/videodvoika/CapsCleet/blob/49fc2ed22656dcf1a167a7a4fae1dbef9509aa76/install.sh). Open CapsCleet from Applications. / Запусти CapsCleet из «Программ».
 
 ## Beta & privacy / Бета и безопасность
 
