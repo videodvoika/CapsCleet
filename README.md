@@ -8,11 +8,11 @@
 
 Your MacBook has a little light that deserves more attention.
 
-CapsCleet makes its Caps Lock LED dance to the bass 🟢
+CapsCleet makes its Caps Lock LED dance to the music 🟢
 
 ## One little light, three tricks
 
-- **Beat mode:** bass in, blinks out. System audio drives the LED and the dot.
+- **Beat mode:** the Caps Lock LED and the app's dot blink in time with your music.
 - **Caps Lock:** no CAPS drama. The LED pulses in either state; ON/OFF shows the real typing state.
 - **Themes:** light or dark, your call.
 
@@ -56,7 +56,7 @@ CapsCleet заставляет индикатор Caps Lock мигать в та
 
 ## Что умеет CapsCleet
 
-- **Светомузыка:** индикатор мигает в такт басам музыки.
+- **Светомузыка:** индикатор мигает в такт музыке.
 - **Caps Lock:** клавиша работает как обычно. Статус ON/OFF показывает, включён ли верхний регистр.
 - **Оформление:** светлая и тёмная темы.
 
