@@ -13,7 +13,7 @@ CapsCleet makes its Caps Lock LED dance to the music. 🟢
 
 - **Beat mode:** the Caps Lock LED blinks to music while the key works normally.
 - **Your style:** light and dark themes, English and Russian.
-- **Updates:** checks GitHub for releases automatically or on request. New releases are offered in the app after two hours. The Update button opens the official release for installation.
+- **Updates:** automatically checks for new versions. The Update button opens the download page.
 
 ## Installation
 
@@ -27,7 +27,7 @@ CapsCleet makes its Caps Lock LED dance to the music. 🟢
 
 **Beta:** tested on MacBook Air M3 (macOS 26.6.2). This release controls only the Caps Lock LED.
 
-**Version note:** 0.5.18 is recommended. In 0.5.17, keyboard lighting may not return after inactivity. Typing glow and breathing are temporarily removed while we work on compatibility.
+🟠 **Version note:** Use the latest version (0.5.18); the original 0.5.15 is also available. Versions 0.5.16 and 0.5.17 are superseded. In 0.5.17, keyboard lighting may be temporarily blocked after inactivity. Quit CapsCleet, then close and reopen the MacBook lid or restart your Mac. Typing glow and breathing are temporarily removed while we work on compatibility.
 
 **Privacy:** audio is processed locally. No microphone, recording, key logging or audio uploads. Update checks fetch public GitHub release metadata only.
 
@@ -59,7 +59,7 @@ CapsCleet заставляет индикатор Caps Lock мигать в та
 
 - **Светомузыка:** индикатор мигает, клавиша работает как обычно.
 - **Настройки:** светлая и тёмная темы, русский и английский.
-- **Обновления:** проверка новых релизов автоматически или по кнопке. Новый релиз появляется в приложении через два часа. Кнопка «Обновить» открывает официальный релиз для установки.
+- **Обновления:** автоматическая проверка новых версий. Кнопка «Обновить» открывает страницу скачивания.
 
 ## Установка
 
@@ -73,7 +73,7 @@ CapsCleet заставляет индикатор Caps Lock мигать в та
 
 **Бета:** проверено на MacBook Air M3 (macOS 26.6.2). В этой версии только светомузыка Caps Lock.
 
-**Примечание:** рекомендуем 0.5.18. В 0.5.17 после простоя может не включиться штатная подсветка клавиатуры. Усиление от печати и дыхание временно убраны; работаем над совместимостью.
+🟠 **Примечание:** рекомендуем последнюю версию (0.5.18); первая версия 0.5.15 также доступна. Версии 0.5.16 и 0.5.17 заменены новой. В 0.5.17 после простоя может временно заблокироваться подсветка клавиатуры. Для восстановления закрой CapsCleet, затем закрой и открой крышку MacBook или перезагрузи компьютер. Усиление подсветки от печати и дыхание временно убраны; работаем над совместимостью.
 
 **Конфиденциальность:** звук обрабатывается локально. Микрофон не используется, звук и текст не записываются и не передаются. Для проверки обновлений приложение получает только публичные сведения о релизах GitHub.
 
