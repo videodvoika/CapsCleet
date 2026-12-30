@@ -2,7 +2,9 @@
 <p align="center"><strong>v0.5.15 БЕТА · macOS 26+ · Apple silicon</strong></p>
 <p align="center"><a href="Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg?raw=true"><strong>Скачать DMG ↓</strong></a> · <a href="#установка">Установка</a> · <a href="INSTALL.md#terminal-installation">Терминал</a> · <a href="README.md">English</a></p>
 
-У твоего MacBook есть маленький огонёк, которому явно не хватает внимания. CapsCleet заставляет индикатор Caps Lock мигать в такт музыке 🟢
+У твоего MacBook есть маленький огонёк, которому явно не хватает внимания.
+
+CapsCleet заставляет индикатор Caps Lock мигать в такт музыке 🟢
 
 <p align="center"><img src="Assets/screenshot-dark.png" width="244" alt="Тёмная тема"> &nbsp; <img src="Assets/screenshot-light.png" width="244" alt="Светлая тема"></p>
 
