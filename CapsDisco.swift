@@ -242,9 +242,30 @@ struct BrandMark: View {
 }
 struct Panel: View {
     @StateObject private var model=BeatSession()
+    @StateObject private var typing=TypingSession()
     @AppStorage("CapsCleet.darkTheme") private var darkTheme=false
+    @AppStorage("CapsCleet.language") private var language="en"
+    @AppStorage("CapsCleet.typingMax") private var typingMax=80
+    @State private var idleBreathing=false
+    @State private var typingActive=false
+    private func syncLightModes(){
+        typing.setMaximum(typingMax);typing.setModes(typing:typingActive,breathing:idleBreathing)
+        if !typing.running {typingActive=false;idleBreathing=false}
+    }
+    private func tr(_ en:String,_ ru:String)->String {language == "ru" ? ru : en}
     @State private var capsOn=NSEvent.modifierFlags.contains(.capsLock)
     private let capsPoll=Timer.publish(every:0.2,on:.main,in:.common).autoconnect()
+    private func translatedError(_ error:String)->String {
+        guard language=="ru" else{return error}
+        switch error {
+        case "Keyboard backlight unavailable.":return "Подсветка клавиатуры недоступна."
+        case "Restore brightness in Control Centre.":return "Восстанови яркость в Пункте управления."
+        case "LED unavailable":return "Индикатор недоступен."
+        case "System audio unavailable. Check the system audio permission.":return "Нет доступа к системному звуку. Проверь разрешение."
+        case "System audio did not start. Check permission and retry. If it persists, restart your Mac.":return "Звук не запустился. Проверь разрешение и повтори попытку."
+        default:return "Ошибка: "+error
+        }
+    }
     private var ink:Color{darkTheme ? .white : Color(red:0.12,green:0.12,blue:0.11)}
     private var background:Color{darkTheme ? Color(red:0.125,green:0.13,blue:0.125) : .white}
     var body: some View {
@@ -253,8 +274,13 @@ struct Panel: View {
                 Text("BETA").font(.system(size:10,weight:.semibold))
                     .tracking(0.7).foregroundStyle(ink.opacity(0.66))
                     .accessibilityLabel("Beta version")
-                HStack {
+                HStack(spacing:5) {
                     Spacer()
+                    Button { language = language == "en" ? "ru" : "en" } label: {
+                        Text(language.uppercased()).font(.system(size:10,weight:.semibold)).tracking(0.3)
+                            .foregroundStyle(ink.opacity(0.84)).frame(width:28,height:30)
+                    }.buttonStyle(.plain).accessibilityLabel(tr("Change language to Russian","Переключить на английский"))
+                     .help(tr("Русский","English"))
                     Button { darkTheme.toggle() } label: {
                         Image(systemName:darkTheme ? "sun.max" : "moon.fill")
                             .font(.system(size:13,weight:.medium))
@@ -262,8 +288,8 @@ struct Panel: View {
                             .frame(width:30,height:30)
                             .background(Circle().fill(ink.opacity(0.055)))
                     }.buttonStyle(.plain)
-                     .accessibilityLabel(darkTheme ? "Switch to light theme" : "Switch to dark theme")
-                     .help(darkTheme ? "Light theme" : "Dark theme")
+                     .accessibilityLabel(darkTheme ? tr("Switch to light theme","Светлая тема") : tr("Switch to dark theme","Тёмная тема"))
+                     .help(darkTheme ? tr("Light theme","Светлая тема") : tr("Dark theme","Тёмная тема"))
                 }.padding(.horizontal,12)
             }.frame(height:32)
             HStack(spacing:13) {
@@ -276,13 +302,13 @@ struct Panel: View {
             }.frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal,14).padding(.top,8)
             HStack {
                 VStack(alignment:.leading,spacing:2) {
-                    Text("Beat mode").font(.system(size:12,weight:.medium)).foregroundStyle(ink)
+                    Text(tr("Beat mode","Светомузыка")).font(.system(size:12,weight:.medium)).foregroundStyle(ink)
                     HStack(spacing:5) {
                         Text("Caps Lock").font(.system(size:10,weight:.regular))
                             .foregroundStyle(ink.opacity(0.76))
                         Text("·").font(.system(size:10,weight:.medium))
                             .foregroundStyle(ink.opacity(0.45))
-                        Text(capsOn ? "ON" : "OFF")
+                        Text(capsOn ? tr("ON","ВКЛ") : tr("OFF","ВЫКЛ"))
                             .font(.system(size:10,weight:.bold,design:.default))
                             .tracking(0.35)
                             .foregroundStyle(capsOn ?
@@ -290,39 +316,92 @@ struct Panel: View {
                                 : ink.opacity(0.66))
                             .frame(minWidth:24,alignment:.leading)
                     }.accessibilityElement(children:.ignore)
-                     .accessibilityLabel("Caps Lock is "+(capsOn ? "on" : "off"))
-                     .help("Actual typing state, independent of the blinking keyboard LED.")
+                     .accessibilityLabel(capsOn ? tr("Caps Lock is on","Caps Lock включён") : tr("Caps Lock is off","Caps Lock выключен"))
+                     .help(tr("Actual typing state, independent of the blinking keyboard LED.","Фактическое состояние Caps Lock независимо от мигания индикатора."))
                 }
                 Spacer()
-                Toggle("Beat mode",isOn:Binding(get:{model.running},set:{if $0{model.start()}else{model.stop()}}))
+                Toggle(tr("Beat mode","Светомузыка"),isOn:Binding(get:{model.running},set:{if $0{model.start()}else{model.stop()}}))
                     .toggleStyle(.switch).labelsHidden().tint(Color(red:0.11,green:0.75,blue:0.27))
                     .disabled(model.cleanupPending)
             }.padding(.horizontal,14).padding(.top,12).padding(.bottom,12)
+            Divider().padding(.horizontal,14)
+            HStack {
+                VStack(alignment:.leading,spacing:3) {
+                    Text(tr("Typing glow","Подсветка от печати")).font(.system(size:12,weight:.medium)).foregroundStyle(ink)
+                    Text(tr("Reacts to typing speed","Реакция на темп печати"))
+                        .font(.system(size:10)).foregroundStyle(ink.opacity(0.76)).monospacedDigit()
+                }
+                Spacer()
+                Toggle(tr("Typing glow","Подсветка от печати"),isOn:Binding(get:{typingActive},set:{typingActive=$0;syncLightModes()}))
+                    .toggleStyle(.switch).labelsHidden().tint(Color(red:0.11,green:0.75,blue:0.27))
+                    .help(tr("Uses only the number of keystrokes, never their contents.","Только число нажатий. Текст не читается и не записывается."))
+            }.padding(.horizontal,14).padding(.vertical,12)
+            VStack(alignment:.leading,spacing:4) {
+                HStack {
+                    Text(tr("Max brightness","Макс. яркость")).font(.system(size:10,weight:.medium)).foregroundStyle(ink.opacity(0.8))
+                    Spacer()
+                    Text("\(typingMax)%").font(.system(size:10,weight:.semibold)).monospacedDigit().foregroundStyle(ink)
+                }
+                Slider(value:Binding(get:{Double(typingMax)},set:{
+                    let v=Int($0.rounded());typingMax=v;typing.setMaximum(v)
+                }),in:10...80,step:5)
+                    .tint(Color(red:0.11,green:0.75,blue:0.27))
+                    .controlSize(.small)
+                    .accessibilityLabel(tr("Maximum keyboard brightness","Максимальная яркость клавиатуры"))
+                    .accessibilityValue("\(typingMax)%")
+            }.padding(.horizontal,14).padding(.bottom,12)
+            HStack {
+                Text(tr("Backlight breathing","Дыхание подсветки")).font(.system(size:10,weight:.medium)).foregroundStyle(ink.opacity(0.85))
+                Spacer()
+                if idleBreathing && typing.isBreathing {
+                    HStack(spacing:4) {
+                        Circle().fill(Color(red:0.11,green:0.75,blue:0.27))
+                            .opacity(0.20 + 0.80 * min(1, Double(typing.percent) / Double(max(10, typingMax))))
+                            .frame(width:6,height:6)
+                            .accessibilityHidden(true)
+                        Text("\(typing.percent)%")
+                            .font(.system(size:10,weight:.semibold))
+                            .monospacedDigit().foregroundStyle(ink.opacity(0.84))
+                    }.accessibilityElement(children:.ignore)
+                        .accessibilityLabel(tr("Current backlight brightness: \(typing.percent)%","Текущая яркость: \(typing.percent)%"))
+                }
+                Toggle(tr("Backlight breathing","Дыхание подсветки"),isOn:Binding(get:{idleBreathing},set:{idleBreathing=$0;syncLightModes()}))
+                    .toggleStyle(.switch).labelsHidden().controlSize(.mini).tint(Color(red:0.11,green:0.75,blue:0.27))
+                    .help(tr("A slow, gentle 10-second glow when you pause typing.","Мягкое дыхание с периодом 10 секунд в паузах печати."))
+            }.padding(.horizontal,14).padding(.bottom,12)
+            if let error=typing.error {
+                Text(translatedError(error)).font(.caption).foregroundStyle(ink.opacity(0.8))
+                    .fixedSize(horizontal:false,vertical:true).padding(.horizontal,14).padding(.bottom,10)
+            }
             if model.waitingForAudio && model.error==nil {
-                Text("Waiting for system audio…").font(.caption).foregroundStyle(ink.opacity(0.68))
+                Text(tr("Waiting for system audio…","Ожидание системного звука…")).font(.caption).foregroundStyle(ink.opacity(0.68))
                     .padding(.horizontal,14).padding(.bottom,10)
             }
             if model.cleanupPending && model.error==nil {
-                Text("Stopping audio…").font(.caption).foregroundStyle(ink.opacity(0.68))
+                Text(tr("Stopping audio…","Остановка звука…")).font(.caption).foregroundStyle(ink.opacity(0.68))
                     .padding(.horizontal,14).padding(.bottom,10)
             }
             if let error=model.error {
-                Text(error).font(.caption).foregroundStyle(ink.opacity(0.8))
+                Text(translatedError(error)).font(.caption).foregroundStyle(ink.opacity(0.8))
                     .fixedSize(horizontal:false,vertical:true).padding(.horizontal,14).padding(.bottom,10)
-                    .accessibilityLabel("Audio or LED error: "+error)
+                    .accessibilityLabel(translatedError(error))
             }
         }.padding(.bottom,-32).frame(width:244).background(background).ignoresSafeArea(.container,edges:.top)
          .preferredColorScheme(darkTheme ? .dark : .light)
-         .onAppear{capsOn=NSEvent.modifierFlags.contains(.capsLock);model.autoStart()}.onDisappear{model.stop()}
+         .onAppear{capsOn=NSEvent.modifierFlags.contains(.capsLock);typing.setMaximum(typingMax);model.autoStart()}.onDisappear{model.stop();typing.stop()}
          .onReceive(capsPoll){_ in
             let actual=NSEvent.modifierFlags.contains(.capsLock)
             if capsOn != actual {capsOn=actual}
          }
-         .onReceive(NotificationCenter.default.publisher(for:NSApplication.willTerminateNotification)){_ in model.stop()}
+         .onReceive(NotificationCenter.default.publisher(for:NSApplication.willTerminateNotification)){_ in model.stop();typing.stop()}
+         .onChange(of:typing.running){_,running in if !running {typingActive=false;idleBreathing=false}}
+         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for:NSWorkspace.willSleepNotification)){_ in typing.stop()}
+         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for:NSWorkspace.sessionDidResignActiveNotification)){_ in typing.stop()}
     }
 }
 @main struct CapsDisco:App {
     init(){signal(SIGPIPE,SIG_IGN);if CommandLine.arguments.contains("--audio-worker"){runAudioWorker()};if CommandLine.arguments.contains("--self-test"){
+        TypingEnvelope.selfTest()
         for elapsed in [0.0, 19.999, 20.0, 899.999, 900.0, 900.001, 3600.0, 86400.0] {
             precondition(BeatSession.stopReason(waitingForAudio:false,elapsed:elapsed,ledRunning:true,audioRunning:true)==nil)
         }
