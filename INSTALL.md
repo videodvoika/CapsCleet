@@ -12,7 +12,7 @@
 
 If macOS cannot verify the app, continue only if you trust the file. See [Apple's guide](https://support.apple.com/en-us/102445).
 
-The app checks GitHub for updates. After two hours from release publication, the Update button opens the official release for manual installation.
+The app checks for updates. The Update button opens the download page.
 
 ## Русский
 
@@ -24,7 +24,7 @@ The app checks GitHub for updates. After two hours from release publication, the
 
 Если macOS не может проверить приложение, продолжай, только если доверяешь файлу. [Инструкция Apple](https://support.apple.com/ru-ru/102445).
 
-Приложение проверяет обновления на GitHub. Спустя два часа после публикации релиза кнопка «Обновить» открывает официальный релиз для установки.
+Приложение проверяет наличие новых версий. Кнопка «Обновить» открывает страницу скачивания.
 
 ## Terminal installation / Установка через терминал
 
@@ -38,8 +38,8 @@ curl -fsSL "https://raw.githubusercontent.com/videodvoika/CapsCleet/refs/tags/v0
 
 ## Version note / Примечание о версии
 
-Use 0.5.18 instead of 0.5.17: the typing and breathing effects may prevent the keyboard backlight from waking after inactivity. Quit CapsCleet, close and reopen the lid, and restart if necessary.
+🟠 Use 0.5.18. In 0.5.17, keyboard lighting may be temporarily blocked after inactivity. Quit CapsCleet, then close and reopen the lid or restart your Mac.
 
-Рекомендуем 0.5.18 вместо 0.5.17: эффекты подсветки от печати и дыхания могут заблокировать её после простоя. Закрой CapsCleet, закрой и открой крышку MacBook; при необходимости перезагрузись.
+🟠 Рекомендуем 0.5.18. В 0.5.17 подсветка клавиатуры может временно заблокироваться после простоя. Закрой CapsCleet, затем закрой и открой крышку MacBook или перезагрузи компьютер.
 
 [Security / Безопасность](SECURITY.md) · [Developer documentation / Для разработчиков](BUILD.md)
