@@ -1,6 +1,6 @@
 <p align="center"><img src="Assets/social-preview.png" width="560" alt="CapsCleet — A little touch of light."></p>
 <p align="center"><strong>v0.5.15 BETA · macOS 26+ · Apple silicon</strong></p>
-<p align="center"><a href="Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg?raw=true"><strong>Download DMG / Скачать ↓</strong></a> · <a href="INSTALL.md">Installation / Установка</a> · <a href="INSTALL.md#terminal-download">Terminal / Терминал</a></p>
+<p align="center"><a href="Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg?raw=true"><strong>Download DMG / Скачать ↓</strong></a> · <a href="INSTALL.md">Installation / Установка</a> · <a href="INSTALL.md#terminal-installation">Terminal / Терминал</a></p>
 <p align="center"><img src="Assets/screenshot-dark.png" width="244" alt="Dark theme / Тёмная тема"> &nbsp; <img src="Assets/screenshot-light.png" width="244" alt="Light theme / Светлая тема"></p>
 
 <details name="language" open>
@@ -29,13 +29,30 @@ Your MacBook has a little light that deserves more attention. CapsCleet makes it
 **Beta:** tested on MacBook Air M3 (macOS 26.6.2). Other Mac models are not yet verified.
 
 <details>
-<summary><strong>Download via Terminal (optional)</strong></summary>
+<summary><strong>Install via Terminal (optional)</strong></summary>
 
 ```sh
-curl -fL "https://github.com/videodvoika/CapsCleet/blob/main/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg?raw=true" -o "$HOME/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg"
+(
+  set -e
+  app="/Applications/CapsCleet.app"
+  if [ -e "$app" ]; then
+    echo "CapsCleet is already installed."
+    exit 0
+  fi
+  tmp=$(mktemp -d)
+  trap 'hdiutil detach "$tmp/mount" >/dev/null 2>&1 || true; rm -f "$tmp/CapsCleet.dmg"; rmdir "$tmp/mount" "$tmp" 2>/dev/null || true' EXIT
+  mkdir "$tmp/mount"
+  curl -fL "https://github.com/videodvoika/CapsCleet/raw/refs/tags/v0.5.15-beta/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg" -o "$tmp/CapsCleet.dmg"
+  printf '%s  %s\n' '12a744e7abe8ab70d9a9a79dd624f456a7694d161547ec4f788f13b6876939b4' "$tmp/CapsCleet.dmg" | shasum -a 256 -c -
+  hdiutil attach -nobrowse -readonly -mountpoint "$tmp/mount" "$tmp/CapsCleet.dmg" >/dev/null
+  codesign --verify --deep --strict "$tmp/mount/CapsCleet.app"
+  ditto "$tmp/mount/CapsCleet.app" "$app"
+  codesign --verify --deep --strict "$app"
+  echo "Installed: $app"
+)
 ```
 
-Open the DMG from Downloads and follow the installation steps above.
+Paste the entire block. It installs CapsCleet in Applications without overwriting an existing copy. Open the app and grant system audio permission if prompted.
 
 </details>
 
@@ -46,7 +63,7 @@ Open the DMG from Downloads and follow the installation steps above.
 <details name="language">
 <summary><strong>Русский</strong></summary>
 
-У твоего MacBook есть маленький огонёк, которому явно не хватает внимания. CapsCleet заставляет индикатор Caps Lock мигать в такт музыке 🟢
+У твоего MacBook есть маленький огонёк, которому явно не хватает внимания. CapsCleet заставляет индикатор Caps Lock мигать в такт музыке. Без микрофона и хаоса с регистром.
 
 ## Что умеет CapsCleet
 
@@ -69,13 +86,30 @@ Open the DMG from Downloads and follow the installation steps above.
 **Совместимость:** протестировано на MacBook Air M3 с macOS 26.6.2. Другие модели Mac пока не тестировались.
 
 <details>
-<summary><strong>Скачать через терминал (по желанию)</strong></summary>
+<summary><strong>Установить через терминал (по желанию)</strong></summary>
 
 ```sh
-curl -fL "https://github.com/videodvoika/CapsCleet/blob/main/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg?raw=true" -o "$HOME/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg"
+(
+  set -e
+  app="/Applications/CapsCleet.app"
+  if [ -e "$app" ]; then
+    echo "CapsCleet is already installed."
+    exit 0
+  fi
+  tmp=$(mktemp -d)
+  trap 'hdiutil detach "$tmp/mount" >/dev/null 2>&1 || true; rm -f "$tmp/CapsCleet.dmg"; rmdir "$tmp/mount" "$tmp" 2>/dev/null || true' EXIT
+  mkdir "$tmp/mount"
+  curl -fL "https://github.com/videodvoika/CapsCleet/raw/refs/tags/v0.5.15-beta/Downloads/CapsCleet-0.5.15-beta-macos-arm64.dmg" -o "$tmp/CapsCleet.dmg"
+  printf '%s  %s\n' '12a744e7abe8ab70d9a9a79dd624f456a7694d161547ec4f788f13b6876939b4' "$tmp/CapsCleet.dmg" | shasum -a 256 -c -
+  hdiutil attach -nobrowse -readonly -mountpoint "$tmp/mount" "$tmp/CapsCleet.dmg" >/dev/null
+  codesign --verify --deep --strict "$tmp/mount/CapsCleet.app"
+  ditto "$tmp/mount/CapsCleet.app" "$app"
+  codesign --verify --deep --strict "$app"
+  echo "Installed: $app"
+)
 ```
 
-Открой DMG в папке «Загрузки» и установи приложение по инструкции выше.
+Скопируй весь блок в терминал. CapsCleet установится в «Программы», не заменяя уже установленную копию. Запусти приложение и разреши запись системного звука, если macOS попросит.
 
 </details>
 
